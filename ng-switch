@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Angular sibling-file switcher for Zed. Usage: ng-switch <current-file> <ts|html|css|spec|actions|effects|reducer>
+# Prints the target path; with --open (default when run from Zed tasks) opens it via the zed CLI.
+set -euo pipefail
+
+file="${1:?current file required}"
+target="${2:?target required}"
+open="${3:-}"
+
+dir=$(dirname "$file")
+name=$(basename "$file")
+stem=$(sed -E 's/(\.spec)?\.(ts|html|scss|sass|less|css)$//' <<<"$name")
+feature=$(sed -E 's/\.(actions|effects|reducers?|selectors)$//' <<<"$stem")
+
+first_existing() {
+  for candidate in "$@"; do
+    [[ -f "$dir/$candidate" ]] && { echo "$dir/$candidate"; return 0; }
+  done
+  return 1
+}
+
+case "$target" in
+  ts)      path=$(first_existing "$stem.ts") ;;
+  html)    path=$(first_existing "$stem.html") ;;
+  css)     path=$(first_existing "$stem.scss" "$stem.sass" "$stem.less" "$stem.css") ;;
+  spec)    path=$(first_existing "$stem.spec.ts") ;;
+  actions) path=$(first_existing "$feature.actions.ts") ;;
+  effects) path=$(first_existing "$feature.effects.ts") ;;
+  reducer) path=$(first_existing "$feature.reducer.ts" "$feature.reducers.ts") ;;
+  *) echo "unknown target: $target" >&2; exit 2 ;;
+esac || { echo "no $target file next to $name" >&2; exit 1; }
+
+if [[ "$open" == "--open" ]]; then
+  exec "$(command -v zed || command -v zeditor)" "$path"
+fi
+echo "$path"

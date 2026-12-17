@@ -1,0 +1,9 @@
+[
+  { "label": "ng: ts",      "command": "ng-switch \"$ZED_FILE\" ts --open",      "hide": "always", "reveal": "never", "allow_concurrent_runs": true },
+  { "label": "ng: html",    "command": "ng-switch \"$ZED_FILE\" html --open",    "hide": "always", "reveal": "never", "allow_concurrent_runs": true },
+  { "label": "ng: css",     "command": "ng-switch \"$ZED_FILE\" css --open",     "hide": "always", "reveal": "never", "allow_concurrent_runs": true },
+  { "label": "ng: spec",    "command": "ng-switch \"$ZED_FILE\" spec --open",    "hide": "always", "reveal": "never", "allow_concurrent_runs": true },
+  { "label": "ng: actions", "command": "ng-switch \"$ZED_FILE\" actions --open", "hide": "always", "reveal": "never", "allow_concurrent_runs": true },
+  { "label": "ng: effects", "command": "ng-switch \"$ZED_FILE\" effects --open", "hide": "always", "reveal": "never", "allow_concurrent_runs": true },
+  { "label": "ng: reducer", "command": "ng-switch \"$ZED_FILE\" reducer --open", "hide": "always", "reveal": "never", "allow_concurrent_runs": true }
+]

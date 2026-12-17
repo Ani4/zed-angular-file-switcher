@@ -1,0 +1,14 @@
+[
+  {
+    "context": "Editor",
+    "bindings": {
+      "alt-t": ["task::Spawn", { "task_name": "ng: ts" }],
+      "alt-h": ["task::Spawn", { "task_name": "ng: html" }],
+      "alt-c": ["task::Spawn", { "task_name": "ng: css" }],
+      "alt-s": ["task::Spawn", { "task_name": "ng: spec" }],
+      "alt-a": ["task::Spawn", { "task_name": "ng: actions" }],
+      "alt-e": ["task::Spawn", { "task_name": "ng: effects" }],
+      "alt-r": ["task::Spawn", { "task_name": "ng: reducer" }]
+    }
+  }
+]
